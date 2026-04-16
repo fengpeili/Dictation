@@ -1,0 +1,320 @@
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #111111;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 56px 28px 72px;
+}
+
+.hero {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #6b7280;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.subtle {
+  margin: 12px 0 0;
+  color: #6b7280;
+  font-size: 18px;
+}
+
+.composer {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.underlineField,
+.underlineBlank {
+  border: 0;
+  border-bottom: 1.5px solid #111111;
+  border-radius: 0;
+  background: transparent;
+  color: #111111;
+  outline: none;
+}
+
+.underlineField {
+  flex: 1;
+  padding: 10px 2px 12px;
+  font-size: 18px;
+}
+
+.underlineField:focus,
+.underlineBlank:focus {
+  border-bottom-color: #111111;
+}
+
+.primaryButton,
+.ghostButton,
+.chipButton,
+.tinyButton {
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111111;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+}
+
+.primaryButton,
+.ghostButton {
+  padding: 10px 16px;
+}
+
+.primaryButton:hover,
+.ghostButton:hover,
+.chipButton:hover,
+.tinyButton:hover {
+  border-color: #111111;
+}
+
+.primaryButton:disabled,
+.ghostButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.playerSection,
+.exerciseSection {
+  margin-top: 28px;
+}
+
+.playerSurface {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #f5f5f5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.playerSurface iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.toolbar,
+.toolbarOneLine,
+.controlsRow,
+.footerRow,
+.sentenceMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbar {
+  margin-top: 18px;
+}
+
+.toolbarOneLine {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.toolbarLeft,
+.toolbarRight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.controlsInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.selectControl {
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111111;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.selectControl:hover,
+.selectControl:focus {
+  border-color: #111111;
+}
+
+.label {
+  min-width: 44px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.chipButton {
+  padding: 7px 12px;
+  font-size: 14px;
+}
+
+.chipButton-active {
+  border-color: #111111;
+  background: #111111;
+  color: #ffffff;
+}
+
+.errorText {
+  margin: 12px 0 0;
+  color: #dc2626;
+}
+
+.sentenceMeta {
+  justify-content: space-between;
+  margin-bottom: 20px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.sentenceMetaBottom {
+  margin-top: 14px;
+  margin-bottom: 0;
+}
+
+.wordStream {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 12px;
+  align-items: flex-end;
+  line-height: 2.2;
+}
+
+.plainWord {
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.blankCluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.underlineBlank {
+  padding: 4px 0 8px;
+  font-size: 24px;
+  text-align: center;
+}
+
+.underlineBlank::placeholder {
+  color: transparent;
+}
+
+.underlineBlank-idle,
+.underlineBlank-typing {
+  border-bottom-color: #111111;
+}
+
+.underlineBlank-correct {
+  border-bottom-color: #16a34a;
+  color: #166534;
+}
+
+.underlineBlank-wrong {
+  border-bottom-color: #dc2626;
+  color: #b91c1c;
+}
+
+.underlineBlank-revealed {
+  border-bottom-color: #7c3aed;
+  color: #5b21b6;
+}
+
+.feedback {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.feedback-correct {
+  color: #16a34a;
+}
+
+.feedback-wrong {
+  color: #dc2626;
+}
+
+.tinyButton {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.revealedText {
+  color: #7c3aed;
+  font-size: 14px;
+}
+
+.footerRow {
+  margin-top: 26px;
+}
+
+.resultText {
+  color: #16a34a;
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 32px 18px 56px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  .composer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .plainWord,
+  .underlineBlank {
+    font-size: 20px;
+  }
+}
