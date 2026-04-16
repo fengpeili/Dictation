@@ -36,7 +36,7 @@ function mapTranscriptError(rawMessage: string): string {
   if (/Transcript is disabled on this video/i.test(rawMessage)) {
     return useProxy
       ? '该视频字幕当前不可访问，可能被 YouTube 风控限制。请稍后重试，或更换可公开访问字幕的视频。'
-      : 'Vercel 环境未配置可用代理，YouTube 在云端 IP 下可能返回“字幕不可用”。请在 Vercel 环境变量中设置 YOUTUBE_PROXY_URL（需公网可访问代理），然后重新部署。';
+      : '该视频字幕在当前服务器网络下不可访问。这与您本机能否打开 YouTube 无直接关系；本接口运行在 Vercel 服务器。可选择配置公网代理（YOUTUBE_USE_PROXY=1 + YOUTUBE_PROXY_URL）或更换可公开访问字幕的视频。';
   }
 
   return rawMessage;
