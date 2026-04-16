@@ -3,9 +3,43 @@ import { YoutubeTranscript } from 'youtube-transcript';
 import { ProxyAgent, setGlobalDispatcher } from 'undici';
 import { parseYoutubeId, segmentTranscript } from '@/lib/dictation';
 
-const proxyUrl = process.env.YOUTUBE_PROXY_URL ?? process.env.HTTPS_PROXY ?? process.env.HTTP_PROXY;
-if (proxyUrl) {
+const proxyUrl = process.env.YOUTUBE_PROXY_URL;
+const useProxy = process.env.YOUTUBE_USE_PROXY === '1' && Boolean(proxyUrl);
+
+if (useProxy && proxyUrl) {
   setGlobalDispatcher(new ProxyAgent(proxyUrl));
+}
+
+async function fetchTranscriptWithFallback(videoId: string) {
+  const attempts: Array<{ lang?: string }> = [{ lang: 'en' }, {}];
+  let lastError: unknown = null;
+
+  for (const option of attempts) {
+    try {
+      const transcript = await YoutubeTranscript.fetchTranscript(videoId, option);
+      if (transcript.length > 0) {
+        return transcript;
+      }
+    } catch (error) {
+      lastError = error;
+    }
+  }
+
+  throw lastError ?? new Error('未找到可用字幕');
+}
+
+function mapTranscriptError(rawMessage: string): string {
+  if (/fetch failed|ECONNRESET|ENOTFOUND|ETIMEDOUT/i.test(rawMessage)) {
+    return '无法连接 YouTube。请确认代理可用，并在环境变量中设置 YOUTUBE_PROXY_URL。';
+  }
+
+  if (/Transcript is disabled on this video/i.test(rawMessage)) {
+    return useProxy
+      ? '该视频字幕当前不可访问，可能被 YouTube 风控限制。请稍后重试，或更换可公开访问字幕的视频。'
+      : 'Vercel 环境未配置可用代理，YouTube 在云端 IP 下可能返回“字幕不可用”。请在 Vercel 环境变量中设置 YOUTUBE_PROXY_URL（需公网可访问代理），然后重新部署。';
+  }
+
+  return rawMessage;
 }
 
 export async function POST(request: NextRequest) {
@@ -17,9 +51,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: '无效的 YouTube 链接' }, { status: 400 });
     }
 
-    const transcript = await YoutubeTranscript.fetchTranscript(videoId, {
-      lang: 'en',
-    });
+    const transcript = await fetchTranscriptWithFallback(videoId);
 
     if (!transcript.length) {
       return NextResponse.json({ error: '未找到可用字幕' }, { status: 404 });
@@ -34,9 +66,7 @@ export async function POST(request: NextRequest) {
     });
   } catch (error) {
     const rawMessage = error instanceof Error ? error.message : '字幕获取失败';
-    const message = /fetch failed|ECONNRESET|ENOTFOUND|ETIMEDOUT/i.test(rawMessage)
-      ? '无法连接 YouTube。请确认代理已开启，并在启动命令里设置 YOUTUBE_PROXY_URL（例如 http://127.0.0.1:7890）。'
-      : rawMessage;
+    const message = mapTranscriptError(rawMessage);
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
